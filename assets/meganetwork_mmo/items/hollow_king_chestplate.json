@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "meganetwork_mmo:item/hollow_king_chestplate",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": 16351261
-      }
-    ]
+    "model": "meganetwork_mmo:item/hollow_king_chestplate"
   }
 }
