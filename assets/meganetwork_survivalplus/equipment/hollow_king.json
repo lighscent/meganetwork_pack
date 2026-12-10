@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "meganetwork_survivalplus:hollow_king"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "meganetwork_survivalplus:hollow_king"
+      }
+    ]
+  }
+}
