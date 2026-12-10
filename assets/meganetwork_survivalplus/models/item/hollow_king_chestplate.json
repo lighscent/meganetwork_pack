@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "meganetwork_survivalplus:item/hollow_king_chestplate"
+    }
+}
