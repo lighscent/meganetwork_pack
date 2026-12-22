@@ -3,6 +3,7 @@ name: Build pack
 on:
   push:
     branches: [dev, main, master]
+    paths: [pack.mcmeta]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +18,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Version changed
+        id: version
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          current=$(jq -r '.pack.version // empty' pack.mcmeta)
+          old='{}'
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE:pack.mcmeta" 2>/dev/null; then
+            old=$(git show "$BEFORE:pack.mcmeta")
+          elif git cat-file -e 'HEAD^:pack.mcmeta' 2>/dev/null; then
+            old=$(git show 'HEAD^:pack.mcmeta')
+          fi
+          previous=$(printf '%s' "$old" | jq -r '.pack.version // empty')
+          if [ "$EVENT" = 'workflow_dispatch' ] || [ "$current" != "$previous" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Metadata
         id: meta
@@ -25,6 +48,7 @@ jobs:
           echo "short=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
 
       - name: Zip pack
+        if: steps.version.outputs.build == 'true'
         run: |
           mkdir -p dist
           zip -r "dist/$PACK_NAME" pack.mcmeta assets -x '.git/*' '.github/*'
@@ -32,12 +56,14 @@ jobs:
           unzip -l "dist/$PACK_NAME"
 
       - name: Checksum
+        if: steps.version.outputs.build == 'true'
         id: sha
         run: |
           sha1sum "dist/$PACK_NAME"
           echo "value=$(sha1sum "dist/$PACK_NAME" | cut -c1-40)" >> "$GITHUB_OUTPUT"
 
       - name: Release
+        if: steps.version.outputs.build == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: pack-${{ github.run_number }}
