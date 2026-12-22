@@ -3,6 +3,6 @@
     "description": "MegaNetwork MMO items\n§dplay.meganetwork.space",
     "min_format": [97, 0],
     "max_format": [97, 1],
-    "version": 1
+    "version": 2
   }
 }
