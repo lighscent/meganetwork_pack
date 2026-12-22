@@ -104,5 +104,10 @@ La Pull Request sera automatiquement mise à jour.
 - Toujours créer une Pull Request pour proposer ses modifications.
 - Tester ses textures et modèles dans Minecraft avant de proposer une PR.
 - Ne jamais fusionner ses modifications sans validation.
+- Conserver les fichiers de licence tiers et les inclure dans le zip publié.
+
+## 9. Licences tierces
+
+Les shaders OBJ-Cubed / objmc (`assets/minecraft/shaders/`, `assets/objcubed/`) sont distribués sous licence MIT (Copyright (c) 2022 Godlander). Le fichier `OBJ-Cubed LICENSE.txt` doit rester à la racine du dépôt et est inclus dans le zip publié par `.github/workflows/release.yml`.
 
 ---

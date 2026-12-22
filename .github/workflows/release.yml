@@ -53,6 +53,7 @@ jobs:
           mkdir -p dist
           zip -r "dist/$PACK_NAME" pack.mcmeta assets -x '.git/*' '.github/*'
           if [ -f pack.png ]; then zip -u "dist/$PACK_NAME" pack.png; fi
+          if [ -f "OBJ-Cubed LICENSE.txt" ]; then zip -u "dist/$PACK_NAME" "OBJ-Cubed LICENSE.txt"; fi
           unzip -l "dist/$PACK_NAME"
 
       - name: Checksum
